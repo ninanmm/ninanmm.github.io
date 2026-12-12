@@ -128,6 +128,7 @@ redirect_from:
 
 ## Awards & Honors
 
+- **Best Presentation Award**, LASER 2026 (co-located with ACSAC 2026)
 - **Best Student Paper**, IEEE HOST 2024
 - **Undergraduate Research Fellowship**, University of Cincinnati, 2022, 2023, 2024
 
@@ -176,8 +177,8 @@ redirect_from:
 
 ## Talks
 
-- LASER (co-located with ACSAC 2026), Los Angeles, CA, Dec. 2026 (upcoming): Lessons from benchmarking automated YARA rule generation
-- ACSAC 2026, Los Angeles, CA, Dec. 2026 (upcoming): AutoPYara
+- LASER (co-located with ACSAC 2026), Los Angeles, CA, Dec. 2026: Lessons from benchmarking automated YARA rule generation. **Best Presentation Award.** [Slides](/files/autopyara_laser_2026_slides.pdf)
+- ACSAC 2026, Los Angeles, CA, Dec. 2026: AutoPYara. [Slides](/files/autopyara_acsac_2026_slides.pdf)
 - CSCE Graduate Seminar, Texas A&M University, Feb. 2026
 - AI for Cybersecurity Research, Texas A&M University, Feb. 2025
 - RAID 2024, Padua, Italy, Sep. 2024

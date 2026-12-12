@@ -142,6 +142,12 @@ they are not generated. `_pages/publications.html`, `_pages/talks.html`, `_pages
 `/teaching/` now renders the `_teaching` collection (it previously hardcoded a summary and
 ignored the collection, so new files never appeared).
 
+Talks take three optional front-matter fields, mirroring the publication cards: `award` (badge on
+the `/talks/` card and under the talk's date), `slidesurl` (root-relative path such as
+`/files/<name>.pdf`; adds a Slides button on `/talks/` and a Slides section on the talk page) and
+`slides_preview` (root-relative image shown above the download button, linked to the slides).
+A talk's `permalink` is set explicitly, so renaming the file to fix its date does not change its URL.
+
 ### The publication category system
 
 `_pages/publications.html` groups publications by iterating `site.publication_category` from

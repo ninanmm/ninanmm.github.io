@@ -35,6 +35,12 @@ layout: default
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
         {% endif %}
+        {% if page.award %}
+          <p style="margin:0.6rem 0 1.4rem;"><span class="badge badge--award" title="{{ page.award }}">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
+            {{ page.award }}
+          </span></p>
+        {% endif %}
         {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
 
         </header>
@@ -43,6 +49,21 @@ layout: default
       <section class="page__content" itemprop="text">
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if page.slidesurl %}
+          <h2 id="slides">Slides</h2>
+          {% if page.slides_preview %}
+            <a href="{{ base_path }}{{ page.slidesurl }}" aria-label="Open the slides (PDF)">
+              <img src="{{ base_path }}{{ page.slides_preview }}" alt="Title slide of the talk" loading="lazy" width="1280" height="720"
+                   style="display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);">
+            </a>
+          {% endif %}
+          <div class="pub__actions" style="margin-top:0.9rem;">
+            <a class="action action--primary" href="{{ base_path }}{{ page.slidesurl }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              Download slides (PDF)
+            </a>
+          </div>
+        {% endif %}
       </section>
 
       <footer class="page__meta">

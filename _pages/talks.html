@@ -34,6 +34,12 @@ author_profile: true
         <div class="pub__meta">
           {% if post.type %}<span class="badge badge--venue">{{ post.type }}</span>{% endif %}
           <span class="badge badge--year">{{ post.date | date: "%b %Y" }}</span>
+          {% if post.award %}
+            <span class="badge badge--award" title="{{ post.award }}">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
+              {{ post.award }}
+            </span>
+          {% endif %}
         </div>
         <h3 class="pub__title"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
         {% if post.venue %}<p class="pub__venue">{{ post.venue }}</p>{% endif %}
@@ -42,6 +48,14 @@ author_profile: true
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
             {{ post.location }}
           </p>
+        {% endif %}
+        {% if post.slidesurl %}
+          <div class="pub__actions">
+            <a class="action action--sm" href="{{ base_path }}{{ post.slidesurl }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Slides
+            </a>
+          </div>
         {% endif %}
       </li>
     {% endfor %}
