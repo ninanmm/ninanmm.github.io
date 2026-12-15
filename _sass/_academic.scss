@@ -193,18 +193,23 @@
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   margin: 1.2rem 0 1.6rem;
   padding: 0;
   list-style: none;
 }
 
+@media screen and (max-width: 359px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .metric {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 0.85rem 0.9rem;
+  padding: 0.85rem 0.75rem;
+  min-width: 0;
   box-shadow: var(--shadow-sm);
   transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
   margin: 0 !important;
@@ -225,8 +230,9 @@
   &__label {
     display: block;
     margin-top: 0.28rem;
-    font-size: 0.755rem;
-    letter-spacing: 0.045em;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
     text-transform: uppercase;
     color: var(--text-subtle);
     font-weight: 550;
